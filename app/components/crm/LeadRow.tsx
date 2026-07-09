@@ -1,26 +1,25 @@
+import { Lead } from "@/app/types/Lead";
+import EstadoBadge from "./EstadoBadge";
+import LeadActions from "./LeadActions";
+
 type LeadRowProps = {
-  nombre: string;
-  destino: string;
-  estado: string;
-  fecha: string;
+  lead: Lead;
+  onEdit: (lead: Lead) => void;
+  onDelete: (lead: Lead) => void;
 };
 
-export default function LeadRow({
-  nombre,
-  destino,
-  estado,
-  fecha,
-}: LeadRowProps) {
+export default function LeadRow({ lead, onEdit, onDelete }: LeadRowProps) {
   return (
     <tr className="border-b hover:bg-pink-50 transition">
-      <td className="p-4">{nombre}</td>
-      <td className="p-4">{destino}</td>
+      <td className="p-4">{lead.nombre}</td>
+      <td className="p-4">{lead.destino}</td>
       <td className="p-4">
-        <span className="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-sm">
-          {estado}
-        </span>
+        <EstadoBadge estado={lead.estado} />
       </td>
-      <td className="p-4">{fecha}</td>
+      <td className="p-4">{lead.fecha}</td>
+      <td className="p-4">
+        <LeadActions onEdit={() => onEdit(lead)} onDelete={() => onDelete(lead)} />
+      </td>
     </tr>
   );
 }
